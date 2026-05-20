@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Los XV de Antonella ✨</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{
+            --rose:#C8899A;--rose-light:#EBC4CE;--rose-pale:#F9EEF1;--rose-dark:#8B4F63;
+            --gold:#C9A84C;--gold-light:#E8D5A3;--gold-pale:#FBF5E6;
+            --cream:#FDFAF7;--champagne:#F7EFE5;--dark:#2C1810;
+            --text:#4A3728;--text-light:#8A7268;
+        }
+        html{scroll-behavior:smooth}
+        body{font-family:'Raleway',sans-serif;color:var(--text);background:var(--cream);overflow-x:hidden}
+
+        /* NAV */
+        nav{position:fixed;top:0;width:100%;z-index:1000;padding:1rem 2rem;display:flex;justify-content:center;gap:2rem;transition:background .3s,backdrop-filter .3s}
+        nav.scrolled{background:rgba(253,250,247,.95);backdrop-filter:blur(10px);box-shadow:0 2px 20px rgba(0,0,0,.08)}
+        nav a{color:#fff;text-decoration:none;font-size:.72rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;transition:color .3s}
+        nav.scrolled a{color:var(--text)}
+        nav a:hover{color:var(--gold)}
+
+        /* HERO */
+        #hero{
+            min-height:100vh;position:relative;display:flex;flex-direction:column;
+            align-items:center;justify-content:center;text-align:center;padding:6rem 2rem 4rem;overflow:hidden;
+            /* Para poner foto: background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),url('foto-anto.jpg') center/cover no-repeat; */
+            background:linear-gradient(135deg,#1a0a0f 0%,#3d1525 35%,#6b2d45 70%,#c8899a 100%);
+        }
+        .petals-container{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+        .petal{position:absolute;border-radius:50% 0 50% 0;opacity:.4;animation:fall linear infinite}
+        @keyframes fall{0%{transform:translateY(-20px) rotate(0deg);opacity:0}10%{opacity:.4}90%{opacity:.15}100%{transform:translateY(110vh) rotate(360deg);opacity:0}}
+
+        .hero-watermark{
+            position:absolute;font-family:'Cormorant Garamond',serif;font-size:clamp(8rem,30vw,22rem);
+            font-weight:300;color:transparent;-webkit-text-stroke:1px rgba(201,168,76,.18);
+            line-height:1;pointer-events:none;user-select:none;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap
+        }
+        .hero-ornament{color:var(--gold-light);font-size:.75rem;letter-spacing:.4em;text-transform:uppercase;margin-bottom:1rem;opacity:.85;animation:fadeInDown 1s ease .3s both}
+        .hero-sub{color:var(--rose-light);font-size:.85rem;font-weight:300;letter-spacing:.3em;text-transform:uppercase;margin-bottom:1.2rem;animation:fadeInDown 1s ease .5s both}
+        .hero-name{font-family:'Cormorant Garamond',serif;font-size:clamp(3.5rem,14vw,9rem);font-weight:300;color:#fff;line-height:.95;animation:fadeInUp 1s ease .7s both;position:relative;z-index:2}
+        .hero-name em{font-style:italic;color:var(--gold-light)}
+        .hero-phrase{font-family:'Cormorant Garamond',serif;font-style:italic;color:rgba(255,255,255,.78);font-size:clamp(.95rem,3vw,1.35rem);font-weight:300;margin-top:1.5rem;max-width:480px;line-height:1.7;animation:fadeInUp 1s ease 1s both;position:relative;z-index:2}
+
+        /* COUNTDOWN */
+        .countdown-wrap{margin-top:3rem;animation:fadeInUp 1s ease 1.2s both;position:relative;z-index:2;text-align:center}
+        .countdown-label{color:rgba(255,255,255,.5);font-size:.65rem;letter-spacing:.35em;text-transform:uppercase;margin-bottom:1rem}
+        .countdown{display:flex;gap:1.5rem;justify-content:center}
+        .cd-item{text-align:center;min-width:65px}
+        .cd-num{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,9vw,4.5rem);font-weight:300;color:#fff;display:block;line-height:1;border-bottom:1px solid rgba(201,168,76,.35);padding-bottom:.3rem}
+        .cd-unit{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light);margin-top:.4rem;display:block}
+
+        .scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.4);font-size:1.1rem;animation:bounce 2s ease infinite}
+        @keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+        /* SECTIONS */
+        section{padding:5rem 1.5rem}
+        .inner{max-width:800px;margin:0 auto}
+        .badge{display:inline-block;color:var(--gold);font-size:.68rem;letter-spacing:.35em;text-transform:uppercase;font-weight:600;margin-bottom:1rem}
+        .badge::before,.badge::after{content:'—';margin:0 .5rem;opacity:.5}
+        .sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,6vw,3.5rem);font-weight:300;line-height:1.2;margin-bottom:1.5rem;color:var(--dark)}
+        .sec-title em{font-style:italic;color:var(--rose-dark)}
+        .divider{display:flex;align-items:center;gap:1rem;margin:2rem 0}
+        .divider::before{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,var(--gold-light))}
+        .divider::after{content:'';flex:1;height:1px;background:linear-gradient(to left,transparent,var(--gold-light))}
+        .divider-icon{color:var(--gold);font-size:.8rem}
+
+        /* HISTORIA */
+        #historia{background:var(--champagne);text-align:center}
+        .story-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.05rem,3vw,1.35rem);line-height:1.9;color:var(--text);max-width:640px;margin:0 auto 2.5rem}
+        .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-top:2rem}
+        .gallery-item{aspect-ratio:3/4;background:var(--rose-pale);border-radius:10px;overflow:hidden;border:1px solid var(--rose-light)}
+        .gallery-item:nth-child(2){margin-top:1.5rem}
+        .gallery-item:nth-child(3){margin-top:-.5rem}
+        .gallery-item img{width:100%;height:100%;object-fit:cover;display:block}
+        .gallery-ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--rose);font-size:.65rem;letter-spacing:.08em;text-align:center;padding:1rem;gap:.5rem}
+        .gallery-ph i{font-size:2rem;opacity:.35}
+        .gallery-year{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--rose-dark);opacity:.45}
+
+        /* CUANDO */
+        #cuando{background:var(--cream);text-align:center}
+        .date-hero{background:linear-gradient(135deg,#2a0d1a,#6b2d45);border-radius:18px;padding:2.5rem 2rem;color:#fff;margin:2rem 0;position:relative;overflow:hidden}
+        .date-hero::before{content:'15';position:absolute;font-family:'Cormorant Garamond',serif;font-size:14rem;font-weight:300;color:rgba(255,255,255,.04);right:-1rem;top:50%;transform:translateY(-50%);line-height:1}
+        .date-day{font-family:'Cormorant Garamond',serif;font-size:clamp(4rem,16vw,9rem);font-weight:300;line-height:.9;color:var(--gold-light)}
+        .date-my{font-family:'Cormorant Garamond',serif;font-size:clamp(1.4rem,5vw,2.5rem);font-weight:300;color:#fff;letter-spacing:.05em}
+        .date-wd{font-size:.65rem;letter-spacing:.4em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:.5rem}
+        .bday-note{margin-top:1.5rem;font-size:.8rem;color:rgba(255,255,255,.75);background:rgba(255,255,255,.1);border-radius:8px;padding:.7rem 1.4rem;display:inline-block}
+        .bday-note i{margin-right:.4rem;color:var(--gold-light)}
+        .info-cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:2rem 0}
+        .info-card{background:var(--champagne);border-radius:12px;padding:1.5rem;text-align:center;border:1px solid var(--gold-light)}
+        .info-card i{font-size:1.4rem;color:var(--gold);margin-bottom:.7rem;display:block}
+        .info-card .lbl{font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--text-light);margin-bottom:.35rem}
+        .info-card .val{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--dark)}
+        .venue-box{background:var(--champagne);border-radius:12px;padding:1.5rem;text-align:center;border:1px solid var(--gold-light);margin-bottom:1.5rem}
+        .venue-name{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--dark);margin:.5rem 0 .25rem}
+        .venue-addr{color:var(--text-light);font-size:.9rem}
+        .btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+        .btn-gold{display:inline-flex;align-items:center;gap:.6rem;background:linear-gradient(135deg,var(--gold),#b8943e);color:#fff;text-decoration:none;padding:.9rem 2rem;border-radius:50px;font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;transition:all .3s;border:none;cursor:pointer}
+        .btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(201,168,76,.4)}
+        .btn-outline{display:inline-flex;align-items:center;gap:.6rem;background:transparent;color:var(--rose-dark);text-decoration:none;padding:.9rem 2rem;border-radius:50px;font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;transition:all .3s;border:2px solid var(--rose-light);cursor:pointer}
+        .btn-outline:hover{background:var(--rose-pale);border-color:var(--rose);transform:translateY(-2px)}
+        .btn-wa{display:inline-flex;align-items:center;gap:.6rem;background:#25D366;color:#fff;text-decoration:none;padding:.9rem 2rem;border-radius:50px;font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;transition:all .3s;border:none;cursor:pointer;width:100%;justify-content:center}
+        .btn-wa:hover{background:#1aad56;transform:translateY(-2px);box-shadow:0 8px 25px rgba(37,211,102,.35)}
+
+        /* REGALOS */
+        #regalos{background:linear-gradient(180deg,var(--rose-pale),var(--champagne));text-align:center}
+        .gifts-intro{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1rem,3vw,1.3rem);color:var(--text);max-width:500px;margin:0 auto 2.5rem;line-height:1.8}
+        .mp-card{background:#fff;border-radius:20px;padding:2rem;box-shadow:0 4px 30px rgba(0,0,0,.07);border:1px solid var(--rose-light);max-width:460px;margin:0 auto}
+        .mp-head{display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;justify-content:center}
+        .mp-logo{width:40px;height:40px;background:#009EE3;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem}
+        .mp-title{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--dark)}
+        .mp-field{background:var(--champagne);border-radius:10px;padding:1rem 1.25rem;margin-bottom:.75rem;text-align:left;position:relative}
+        .mp-lbl{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-light);margin-bottom:.25rem}
+        .mp-val{font-size:1rem;color:var(--dark);font-weight:500;padding-right:5rem}
+        .copy-btn{position:absolute;right:1rem;top:50%;transform:translateY(-50%);background:var(--gold);color:#fff;border:none;border-radius:6px;padding:.35rem .75rem;font-size:.62rem;cursor:pointer;letter-spacing:.08em;text-transform:uppercase;transition:all .2s;font-family:'Raleway',sans-serif;font-weight:600}
+        .copy-btn:hover{background:var(--rose-dark)}
+        .copy-btn.copied{background:#27ae60}
+        .qr-area{margin-top:1.5rem;padding-top:1.5rem;border-top:1px dashed var(--rose-light);text-align:center}
+        .qr-lbl{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-light);margin-bottom:.75rem}
+        .qr-box{width:150px;height:150px;background:var(--rose-pale);border:2px dashed var(--rose-light);border-radius:12px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--rose);font-size:.65rem;text-align:center;gap:.5rem;padding:1rem}
+        .qr-box i{font-size:2.5rem;opacity:.35}
+        /* Para poner el QR real: reemplazá el div.qr-box con <img src="qr.png" style="width:150px;border-radius:12px"> */
+
+        /* SPOTIFY */
+        #playlist{background:#191414;text-align:center}
+        #playlist .badge{color:#1DB954}
+        #playlist .sec-title{color:#fff}
+        #playlist .sec-title em{color:#1DB954}
+        .sp-text{color:rgba(255,255,255,.65);font-size:.95rem;line-height:1.7;max-width:540px;margin:0 auto 2rem}
+        .sp-embed-wrap{background:rgba(255,255,255,.05);border-radius:16px;padding:1.5rem;max-width:500px;margin:0 auto 2rem;border:1px solid rgba(29,185,84,.2)}
+        .sp-ph{border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:rgba(255,255,255,.3);font-size:.75rem;text-align:center;gap:.75rem;border:1px dashed rgba(255,255,255,.1);padding:2.5rem 1.5rem}
+        .sp-ph i{font-size:3rem;color:#1DB954;opacity:.6}
+        .sp-form{max-width:460px;margin:2rem auto 0}
+        .fg{margin-bottom:.9rem}
+        .fg input,.fg select,.fg textarea{width:100%;padding:.9rem 1.2rem;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:rgba(255,255,255,.07);color:#fff;font-family:'Raleway',sans-serif;font-size:.9rem;outline:none;transition:border-color .3s}
+        .fg input::placeholder,.fg textarea::placeholder{color:rgba(255,255,255,.3)}
+        .fg input:focus,.fg textarea:focus{border-color:#1DB954}
+        .btn-spotify{display:inline-flex;align-items:center;gap:.6rem;background:#1DB954;color:#fff;text-decoration:none;padding:.9rem 2rem;border-radius:50px;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;transition:all .3s;border:none;cursor:pointer;width:100%;justify-content:center;margin-top:.25rem}
+        .btn-spotify:hover{background:#1ed760;transform:translateY(-2px)}
+        #song-ok{display:none;margin-top:1.5rem;color:#1DB954;font-size:.9rem}
+
+        /* DRESS CODE */
+        #dresscode{background:var(--cream);text-align:center}
+        .dc-card{background:linear-gradient(135deg,#1a0a0f,#3d1525);border-radius:20px;padding:2.5rem 2rem;color:#fff;max-width:460px;margin:2rem auto;position:relative;overflow:hidden}
+        .dc-card::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23C9A84C' fill-opacity='0.05'%3E%3Cpath d='M20 20.5V18H0v5h20v20.5h5V23h20v-5H25V2.5h-5z'/%3E%3C/g%3E%3C/svg%3E")}
+        .dc-type{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,7vw,3rem);font-weight:300;color:var(--gold-light);margin:1rem 0}
+        .dc-icons{display:flex;justify-content:center;gap:1.5rem;margin:1.5rem 0;font-size:2.3rem}
+        .dc-note{background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.28);border-radius:10px;padding:1rem;margin-top:1.5rem;font-size:.85rem;color:rgba(255,255,255,.85);line-height:1.6}
+        .dc-note strong{color:var(--gold-light)}
+
+        /* HASHTAG */
+        #hashtag{background:var(--rose-pale);text-align:center;padding:4rem 1.5rem}
+        .ht-tag{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,9vw,4.5rem);font-weight:600;color:var(--rose-dark);margin:1rem 0;word-break:break-word}
+        .ht-text{color:var(--text-light);font-size:.9rem;max-width:400px;margin:0 auto 2rem;line-height:1.7}
+        .social-row{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+        .s-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.4rem;border-radius:50px;font-size:.8rem;font-weight:600;text-decoration:none;transition:all .3s;font-family:'Raleway',sans-serif}
+        .s-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.2)}
+        .s-ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff}
+        .s-tk{background:#000;color:#fff}
+
+        /* RSVP */
+        #rsvp{background:linear-gradient(135deg,#3d1525,#6b2d45);text-align:center;color:#fff}
+        #rsvp .badge{color:var(--gold-light)}
+        #rsvp .sec-title{color:#fff}
+        #rsvp .sec-title em{color:var(--rose-light)}
+        .deadline{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:50px;padding:.5rem 1.5rem;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.8);margin-bottom:2rem}
+        .rsvp-box{background:rgba(255,255,255,.08);border-radius:20px;padding:2rem;max-width:460px;margin:0 auto;border:1px solid rgba(255,255,255,.1)}
+        .rsvp-box .fg input,.rsvp-box .fg select{border-color:rgba(255,255,255,.13);background:rgba(255,255,255,.07);color:#fff}
+        .rsvp-box .fg select option{background:#3d1525;color:#fff}
+
+        /* FOOTER */
+        footer{background:var(--dark);color:rgba(255,255,255,.4);text-align:center;padding:3rem 1.5rem}
+        .ft-name{font-family:'Cormorant Garamond',serif;font-size:2rem;font-style:italic;color:var(--gold-light);margin-bottom:.4rem}
+        .ft-date{font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;margin-bottom:1.5rem}
+        .ft-line{width:60px;height:1px;background:var(--gold);opacity:.3;margin:1.5rem auto}
+        .ft-made{font-size:.7rem;letter-spacing:.05em}
+
+        /* ANIMATIONS */
+        @keyframes fadeInDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+        .reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s ease}
+        .reveal.visible{opacity:1;transform:translateY(0)}
+        .reveal-d1{transition-delay:.1s}
+        .reveal-d2{transition-delay:.2s}
+        .reveal-d3{transition-delay:.3s}
+
+        /* RESPONSIVE */
+        @media(max-width:500px){
+            nav{gap:.8rem;padding:.75rem 1rem;flex-wrap:wrap}
+            nav a{font-size:.6rem}
+            .countdown{gap:.7rem}
+            .cd-item{min-width:52px}
+            .info-cards{grid-template-columns:1fr}
+            .gallery{grid-template-columns:repeat(2,1fr)}
+            .gallery-item:nth-child(3){display:none}
+            .btns{flex-direction:column;align-items:center}
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav id="navbar">
+    <a href="#historia">Historia</a>
+    <a href="#cuando">Cuándo</a>
+    <a href="#regalos">Regalos</a>
+    <a href="#playlist">Playlist</a>
+    <a href="#dresscode">Vestimenta</a>
+    <a href="#rsvp">Confirmar</a>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+    <div class="petals-container" id="petals"></div>
+    <div class="hero-watermark">XV</div>
+
+    <p class="hero-ornament">✦ 11 de Noviembre de 2027 ✦</p>
+    <p class="hero-sub">Te invita a celebrar sus</p>
+    <h1 class="hero-name"><em>Antonella</em></h1>
+
+    <!-- ✏️ Cambiá esta frase por la que le guste a ella -->
+    <p class="hero-phrase">"Porque los sueños más lindos se viven, no solo se sueñan."</p>
+
+    <div class="countdown-wrap">
+        <p class="countdown-label">Faltan para la fiesta</p>
+        <div class="countdown">
+            <div class="cd-item"><span class="cd-num" id="cd-days">000</span><span class="cd-unit">Días</span></div>
+            <div class="cd-item"><span class="cd-num" id="cd-hours">00</span><span class="cd-unit">Horas</span></div>
+            <div class="cd-item"><span class="cd-num" id="cd-mins">00</span><span class="cd-unit">Minutos</span></div>
+            <div class="cd-item"><span class="cd-num" id="cd-secs">00</span><span class="cd-unit">Segundos</span></div>
+        </div>
+    </div>
+
+    <div class="scroll-hint"><i class="fas fa-chevron-down"></i></div>
+</section>
+
+<!-- ===== HISTORIA ===== -->
+<section id="historia">
+    <div class="inner" style="text-align:center">
+        <span class="badge reveal">Nuestra historia</span>
+        <h2 class="sec-title reveal">Una nena que se convirtió<br><em>en nuestra princesa</em></h2>
+        <div class="divider reveal"><span class="divider-icon">✦</span></div>
+
+        <!-- ✏️ Personalizá este texto con una dedicatoria tuya o de Anto -->
+        <p class="story-text reveal">
+            Hay personas que llegan a tu vida y la hacen más brillante con solo estar.<br>
+            Anto es una de esas personas.<br><br>
+            Desde que era chiquita, su risa iluminaba todo a su alrededor,
+            y hoy, a sus 15 años, esa luz brilla más fuerte que nunca.<br><br>
+            Esta noche es para vos: para celebrar todo lo que sos
+            y todo lo que vas a llegar a ser. 💖
+        </p>
+
+        <!-- ✏️ Reemplazá los div.gallery-ph con <img src="tu-foto.jpg"> en cada gallery-item -->
+        <div class="gallery reveal">
+            <div class="gallery-item">
+                <div class="gallery-ph">
+                    <i class="fas fa-camera-retro"></i>
+                    <span class="gallery-year">2012</span>
+                    <span>Tu foto bebé</span>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-ph">
+                    <i class="fas fa-camera-retro"></i>
+                    <span class="gallery-year">2019</span>
+                    <span>Tu foto de nena</span>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-ph">
+                    <i class="fas fa-camera-retro"></i>
+                    <span class="gallery-year">2027</span>
+                    <span>Vos hoy ✨</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CUÁNDO Y DÓNDE ===== -->
+<section id="cuando">
+    <div class="inner" style="text-align:center">
+        <span class="badge reveal">La Gran Noche</span>
+        <h2 class="sec-title reveal">¿Cuándo y<br><em>dónde nos vemos?</em></h2>
+
+        <div class="date-hero reveal">
+            <p class="date-wd">Sábado</p>
+            <p class="date-day">13</p>
+            <p class="date-my">Noviembre · 2027</p>
+            <div class="bday-note">
+                <i class="fas fa-cake-candles"></i>
+                Su cumpleaños real es el <strong>11 de noviembre</strong> — ¡no te olvidés de saludarla ese día! 🎂
+            </div>
+        </div>
+
+        <div class="info-cards reveal">
+            <div class="info-card">
+                <i class="fas fa-door-open"></i>
+                <p class="lbl">Recepción</p>
+                <!-- ✏️ Cambiá el horario -->
+                <p class="val">21:00 hs</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-star"></i>
+                <p class="lbl">Comienzo</p>
+                <!-- ✏️ Cambiá el horario -->
+                <p class="val">21:30 hs</p>
+            </div>
+        </div>
+
+        <div class="venue-box reveal">
+            <i class="fas fa-location-dot" style="color:var(--gold);font-size:1.4rem;margin-bottom:.5rem;display:block"></i>
+            <!-- ✏️ Nombre del salón -->
+            <p class="venue-name">Nombre del Salón</p>
+            <!-- ✏️ Dirección -->
+            <p class="venue-addr">Dirección completa · Ciudad, Provincia</p>
+        </div>
+
+        <div class="btns reveal">
+            <!-- ✏️ Reemplazá el href con el link real de Google Maps del salón -->
+            <a href="https://maps.google.com/?q=Nombre+del+Salon" target="_blank" class="btn-gold">
+                <i class="fas fa-map-location-dot"></i>¿Cómo llegar?
+            </a>
+            <a href="https://ul.waze.com/ul?q=Nombre+del+Salon" target="_blank" class="btn-outline">
+                <i class="fas fa-route"></i>Abrir en Waze
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== REGALOS ===== -->
+<section id="regalos">
+    <div class="inner" style="text-align:center">
+        <span class="badge reveal">Con todo el amor</span>
+        <h2 class="sec-title reveal">Si querés hacerme<br><em>un regalo</em></h2>
+
+        <p class="gifts-intro reveal">
+            Mi mayor regalo es tu presencia y compartir esta noche con vos. 🥂<br>
+            Pero si querés ayudarme a cumplir mis sueños, podés hacerlo acá:
+        </p>
+
+        <div class="mp-card reveal">
+            <div class="mp-head">
+                <div class="mp-logo"><i class="fas fa-dollar-sign"></i></div>
+                <h3 class="mp-title">Mercado Pago</h3>
+            </div>
+
+            <!-- ✏️ Nombre del titular (Anto o sus papás) -->
+            <div class="mp-field">
+                <p class="mp-lbl">Titular</p>
+                <p class="mp-val" id="v-titular">Antonella Apellido</p>
+            </div>
+
+            <!-- ✏️ Alias real de MP -->
+            <div class="mp-field">
+                <p class="mp-lbl">Alias Mercado Pago</p>
+                <p class="mp-val" id="v-alias">alias.de.anto</p>
+                <button class="copy-btn" onclick="copyVal('v-alias',this)">Copiar</button>
+            </div>
+
+            <!-- ✏️ CBU real -->
+            <div class="mp-field">
+                <p class="mp-lbl">CBU (transferencia bancaria)</p>
+                <p class="mp-val" id="v-cbu" style="font-size:.85rem;word-break:break-all;padding-right:5rem">0000000000000000000000</p>
+                <button class="copy-btn" onclick="copyVal('v-cbu',this)">Copiar</button>
+            </div>
+
+            <div class="qr-area">
+                <p class="qr-lbl">Escaneá el QR con tu celular</p>
+                <!-- ✏️ Reemplazá este div con: <img src="qr-mercadopago.png" style="width:150px;border-radius:12px"> -->
+                <div class="qr-box">
+                    <i class="fas fa-qrcode"></i>
+                    <span>QR de<br>Mercado Pago</span>
+                </div>
+                <p style="font-size:.7rem;color:var(--text-light);margin-top:.6rem">Abrí la cámara y apuntá acá 📱</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SPOTIFY ===== -->
+<section id="playlist">
+    <div class="inner">
+        <span class="badge reveal">🎵 Música</span>
+        <h2 class="sec-title reveal" style="text-align:center">¡Meté tu tema<br>en la <em>playlist!</em></h2>
+
+        <p class="sp-text reveal">
+            Ayudame a armar la banda sonora perfecta de mi fiesta.
+            Sugerí la canción que no puede faltar esa noche 🎶
+        </p>
+
+        <!-- ✏️ Cuando tengas la playlist lista, reemplazá este bloque con el iframe embed de Spotify:
+             <iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/TU_ID" width="100%" height="352" frameBorder="0" allow="autoplay;clipboard-write;encrypted-media;fullscreen" loading="lazy"></iframe>
+        -->
+        <div class="sp-embed-wrap reveal">
+            <div class="sp-ph">
+                <i class="fab fa-spotify"></i>
+                <span>Acá va el widget de Spotify<br>
+                <small style="opacity:.6">Pegá el embed de la playlist colaborativa de Anto</small></span>
+            </div>
+        </div>
+
+        <div class="sp-form reveal">
+            <div class="fg"><input type="text" id="s-song" placeholder="🎵  Nombre de la canción..."></div>
+            <div class="fg"><input type="text" id="s-artist" placeholder="🎤  Artista..."></div>
+            <div class="fg"><input type="text" id="s-from" placeholder="Tu nombre (opcional)"></div>
+            <button class="btn-spotify" onclick="sendSong()">
+                <i class="fab fa-whatsapp"></i>Enviar sugerencia
+            </button>
+        </div>
+        <p id="song-ok" style="display:none;margin-top:1.5rem;color:#1DB954;font-size:.9rem">
+            <i class="fas fa-check-circle"></i> ¡Gracias! Tu sugerencia fue enviada 🎉
+        </p>
+    </div>
+</section>
+
+<!-- ===== DRESS CODE ===== -->
+<section id="dresscode">
+    <div class="inner" style="text-align:center">
+        <span class="badge reveal">La noche perfecta</span>
+        <h2 class="sec-title reveal">Código de<br><em>vestimenta</em></h2>
+
+        <div class="dc-card reveal">
+            <div class="dc-icons">🥂 ✨ 💃</div>
+            <p style="font-size:.62rem;letter-spacing:.4em;text-transform:uppercase;color:rgba(255,255,255,.45)">Pedido especial</p>
+            <!-- ✏️ Cambiá el tipo de vestimenta -->
+            <p class="dc-type">Elegante Gala</p>
+            <p style="color:rgba(255,255,255,.75);font-size:.9rem;line-height:1.7">
+                Vengan a brillar y a disfrutar una noche increíble con Anto 🌟
+            </p>
+            <div class="dc-note">
+                <!-- ✏️ Cambiá [COLOR] por el color del vestido de Anto -->
+                <strong>✦ Atención:</strong> El color <strong>[COLOR]</strong> está reservado exclusivamente para la quinceañera.<br>
+                ¡Gracias por dejarla brillar sola! 💫
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== HASHTAG ===== -->
+<section id="hashtag">
+    <div class="inner" style="text-align:center">
+        <span class="badge reveal">Redes sociales</span>
+        <!-- ✏️ Cambiá el hashtag por el que elijan -->
+        <h2 class="ht-tag reveal">#Los15DeAnto</h2>
+
+        <p class="ht-text reveal">
+            ¡Ayudame a guardar los mejores recuerdos de esa noche!
+            Usá mi hashtag en todas tus fotos y videos de Instagram y TikTok 📸🎬
+        </p>
+
+        <div class="social-row reveal">
+            <a href="#" class="s-btn s-ig"><i class="fab fa-instagram"></i>Instagram</a>
+            <a href="#" class="s-btn s-tk"><i class="fab fa-tiktok"></i>TikTok</a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== RSVP ===== -->
+<section id="rsvp">
+    <div class="inner" style="text-align:center">
+        <span class="badge reveal">¡Te esperamos!</span>
+        <h2 class="sec-title reveal">Confirmá tu<br><em>asistencia</em></h2>
+
+        <!-- ✏️ Cambiá la fecha límite -->
+        <span class="deadline reveal"><i class="fas fa-calendar-check" style="margin-right:.4rem"></i>Confirmá antes del 1 de octubre de 2027</span>
+
+        <div class="rsvp-box reveal">
+            <div class="fg">
+                <input type="text" id="r-name" placeholder="Tu nombre completo *" style="color:#fff">
+            </div>
+            <div class="fg">
+                <select id="r-guests" style="color:#fff">
+                    <option value="" disabled selected>¿Cuántos vienen? *</option>
+                    <option value="1">Solo/a</option>
+                    <option value="2">Con 1 acompañante (2 en total)</option>
+                    <option value="3">Somos 3</option>
+                    <option value="4">Somos 4 o más</option>
+                </select>
+            </div>
+            <div class="fg">
+                <select id="r-diet" style="color:#fff">
+                    <option value="" disabled selected>¿Restricción alimentaria?</option>
+                    <option value="Ninguna">Ninguna</option>
+                    <option value="Celíaco/a">Celíaco/a</option>
+                    <option value="Vegetariano/a">Vegetariano/a</option>
+                    <option value="Vegano/a">Vegano/a</option>
+                    <option value="Otra restricción (te cuento)">Otra (te cuento por WA)</option>
+                </select>
+            </div>
+            <div style="margin-top:1.5rem">
+                <button onclick="confirmWA()" class="btn-wa">
+                    <i class="fab fa-whatsapp"></i>Confirmar por WhatsApp
+                </button>
+                <p style="color:rgba(255,255,255,.38);font-size:.68rem;margin-top:.75rem">
+                    Se abre WhatsApp con el mensaje listo para enviar ✉️
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <p class="ft-name">Antonella</p>
+    <p class="ft-date">✦ 13 de Noviembre de 2027 ✦</p>
+    <div class="ft-line"></div>
+    <p class="ft-made">Hecho con 💖 por tu mejor amig@</p>
+</footer>
+
+<script>
+/* ============================================================
+   ✏️ CONFIGURACIÓN — editá solo esta sección
+   ============================================================ */
+const CFG = {
+    partyDate:    new Date('2027-11-13T21:00:00'), // Fecha y hora de la fiesta
+    whatsappNum:  '54XXXXXXXXXX',                  // ✏️ Número de WA SIN + ni espacios (ej: 5491112345678)
+    quinceaName:  'Antonella',
+};
+
+/* ============================================================
+   COUNTDOWN
+   ============================================================ */
+function tick() {
+    const diff = CFG.partyDate - new Date();
+    const pad  = (n, l=2) => String(Math.max(0, Math.floor(n))).padStart(l,'0');
+    if (diff <= 0) {
+        ['cd-days','cd-hours','cd-mins','cd-secs'].forEach(id => document.getElementById(id).textContent = pad(0));
+        return;
+    }
+    document.getElementById('cd-days').textContent  = pad(diff / 86400000, 3);
+    document.getElementById('cd-hours').textContent = pad((diff % 86400000) / 3600000);
+    document.getElementById('cd-mins').textContent  = pad((diff % 3600000) / 60000);
+    document.getElementById('cd-secs').textContent  = pad((diff % 60000) / 1000);
+}
+tick(); setInterval(tick, 1000);
+
+/* ============================================================
+   NAVBAR SCROLL
+   ============================================================ */
+window.addEventListener('scroll', () =>
+    document.getElementById('navbar').classList.toggle('scrolled', scrollY > 80)
+);
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+}, { threshold: 0.12 }).observe
+// apply to all .reveal elements
+; document.querySelectorAll('.reveal').forEach(el =>
+    new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); }
+    }, { threshold: 0.12 }).observe(el)
+);
+
+/* ============================================================
+   FALLING PETALS
+   ============================================================ */
+const petalColors = ['#EBC4CE','#F5D5DC','#C8899A','#F9D4E2','#E8C5B0'];
+const container   = document.getElementById('petals');
+for (let i = 0; i < 20; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    Object.assign(p.style, {
+        left:              Math.random() * 100 + '%',
+        width:             (5 + Math.random() * 9) + 'px',
+        height:            (5 + Math.random() * 9) + 'px',
+        background:        petalColors[Math.floor(Math.random() * petalColors.length)],
+        animationDuration: (9 + Math.random() * 13) + 's',
+        animationDelay:    (Math.random() * 12) + 's',
+    });
+    container.appendChild(p);
+}
+
+/* ============================================================
+   COPY TO CLIPBOARD
+   ============================================================ */
+function copyVal(id, btn) {
+    navigator.clipboard.writeText(document.getElementById(id).textContent.trim())
+        .then(() => {
+            const orig = btn.textContent;
+            btn.textContent = '¡Copiado!';
+            btn.classList.add('copied');
+            setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 2000);
+        });
+}
+
+/* ============================================================
+   SONG SUGGESTION → WhatsApp
+   ============================================================ */
+function sendSong() {
+    const song   = document.getElementById('s-song').value.trim();
+    const artist = document.getElementById('s-artist').value.trim();
+    const from   = document.getElementById('s-from').value.trim();
+    if (!song || !artist) { alert('Completá el nombre de la canción y el artista.'); return; }
+    const msg = `🎵 Sugerencia de canción para los XV de ${CFG.quinceaName}:\n` +
+                `Canción: ${song}\nArtista: ${artist}` +
+                (from ? `\nDe parte de: ${from}` : '');
+    window.open(`https://wa.me/${CFG.whatsappNum}?text=${encodeURIComponent(msg)}`, '_blank');
+    document.getElementById('song-ok').style.display = 'block';
+    document.getElementById('s-song').value = '';
+    document.getElementById('s-artist').value = '';
+    document.getElementById('s-from').value = '';
+}
+
+/* ============================================================
+   RSVP → WhatsApp
+   ============================================================ */
+function confirmWA() {
+    const name   = document.getElementById('r-name').value.trim();
+    const guests = document.getElementById('r-guests').value;
+    const diet   = document.getElementById('r-diet').value;
+    if (!name) { alert('Por favor ingresá tu nombre.'); return; }
+    const gTxt = { '1':'Voy solo/a','2':'Vamos 2','3':'Vamos 3','4':'Vamos 4 o más' };
+    let msg = `¡Hola! Quiero confirmar mi asistencia a los XV de ${CFG.quinceaName} 🎉\n\n`;
+    msg += `👤 Nombre: ${name}\n`;
+    if (guests) msg += `👥 Asistencia: ${gTxt[guests] || guests}\n`;
+    if (diet)   msg += `🍽️ Alimentación: ${diet}\n`;
+    msg += `\n¡Muchas gracias, los espero para celebrar juntos! 💖`;
+    window.open(`https://wa.me/${CFG.whatsappNum}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+</script>
+</body>
+</html>
